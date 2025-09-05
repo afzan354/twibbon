@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twibbon Generator</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Twibbon Generator</h1>
+        
+        <div class="card">
+            <form id="twibbonForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Upload Foto Anda</label>
+                    <input type="file" name="photo" id="photo" accept="image/*" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Pilih Frame</label>
+                    <div class="frame-options">
+                        <label>
+                            <input type="radio" name="frame" value="frame1.png" checked>
+                            <img src="assets/frames/frame1.png" alt="Frame 1">
+                        </label>
+                        <label>
+                            <input type="radio" name="frame" value="frame2.png">
+                            <img src="assets/frames/frame2.png" alt="Frame 2">
+                        </label>
+                        <label>
+                            <input type="radio" name="frame" value="frame3.png">
+                            <img src="assets/frames/frame3.png" alt="Frame 3">
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Teks (Opsional)</label>
+                    <input type="text" name="text" id="textInput" placeholder="Contoh: Selamat Hari Raya">
+                </div>
+                
+                <div class="form-group">
+                    <label>Warna Teks</label>
+                    <input type="color" name="textColor" id="textColor" value="#ffffff">
+                </div>
+                
+                <div class="form-group">
+                    <label>Ukuran Font</label>
+                    <input type="range" name="fontSize" id="fontSize" min="10" max="50" value="24">
+                    <span id="fontSizeValue">24px</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Jenis Font</label>
+                    <select name="fontFamily" id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Buat Twibbon</button>
+            </form>
+        </div>
+        
+        <div id="previewSection" class="card hidden">
+            <h2>Preview</h2>
+            <p class="info-drag">Geser gambar dan teks untuk menyesuaikan posisi</p>
+            <div class="preview-container">
+                <canvas id="previewCanvas" width="400" height="400"></canvas>
+            </div>
+            <button id="downloadBtn">Download Twibbon</button>
+        </div>
+    </div>
+    
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
